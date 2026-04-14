@@ -316,37 +316,37 @@ Place this file at:
 
 ```ini
 [WinEventLog://Microsoft-Windows-Sysmon/Operational]
-index = project-101
+index = <index name>
 disabled = false
 renderXml = true
 source = XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
 
 [WinEventLog://Microsoft-Windows-Windows Defender/Operational]
-index = project-101
+index = <index name>
 disabled = false
 source = Microsoft-Windows-Windows Defender/Operational
 blacklist = 1151,1150,2000,1002,1001,1000
 
 [WinEventLog://Microsoft-Windows-PowerShell/Operational]
-index = project-101
+index = <index name>
 disabled = false
 source = Microsoft-Windows-PowerShell/Operational
 blacklist = 4100,4105,4106,40961,40962,53504
 
 [WinEventLog://Application]
-index = project-101
+index = <index name>
 disabled = false
 
 [WinEventLog://Security]
-index = project-101
+index = <index name>
 disabled = false
 
 [WinEventLog://System]
-index = project-101
+index = <index name>
 disabled = false
 
 [WinEventLog://Microsoft-Windows-TerminalServicesLocalSessionManager/Operational]
-index = project-101
+index = <index name>
 disabled = false
 ```
 
