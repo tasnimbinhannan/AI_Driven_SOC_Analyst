@@ -35,10 +35,12 @@ This project simulates a real-world SOC environment inside a virtualized lab. It
 VMware Workstation Pro
         │
         ├── Windows 10 VM  ──(Splunk Universal Forwarder)──►  Splunk SIEM (Ubuntu Server)
+        │                        <windows 10 vm ip>                  <splunk server ip>
         │                                                              │
         │                                                     Alert triggered (Webhook)
         │                                                              │
         ├── n8n (Ubuntu Server)  ◄──────────────────────────  Webhook received
+        │    <n8n server ip>
         │         │
         │         ├──► OpenAI / ChatGPT  (LLM enrichment & analysis)
         │         │
@@ -101,7 +103,7 @@ VMware Workstation Pro
 
 **Post-install steps:**
 - Enable **Remote Desktop** (search `Remote Desktop Settings` in Start).
-- Run `ipconfig` in CMD to note the VM IP (e.g., `192.168.2.141`).
+- Run `ipconfig` in CMD to note the VM IP (e.g., `<windows 10 vm ip>`).
 - Connect via RDP from host: open *Remote Desktop Connection* → enter VM IP.
 - Take a **VMware Snapshot** (`VM → Snapshot → Take Snapshot`).
 
@@ -128,7 +130,7 @@ VMware Workstation Pro
 
 ```bash
 # SSH into the Splunk VM from host PowerShell
-ssh <username>@192.168.2.145
+ssh <username>@<splunk server ip>
 
 # Update system
 sudo apt-get update && sudo apt-get upgrade -y
@@ -151,7 +153,7 @@ exit
 sudo ./splunk enable boot-start -user splunk
 ```
 
-**Configure Splunk Web UI** (`http://<splunk-ip>:8000`):
+**Configure Splunk Web UI** (`http://<splunk server ip>:8000`):
 
 1. Go to **Settings → Forwarding & Receiving → Configure Receiving** → Add port `9997`.
 2. Go to **Settings → Indexes → New Index** → Name it (e.g., `project-101`).
@@ -163,7 +165,7 @@ sudo ./splunk enable boot-start -user splunk
 2. Copy installer to the Windows 10 VM via RDP.
 3. During setup:
    - Select **On-premises Splunk Enterprise instance**
-   - Receiving Indexer: `<splunk-vm-ip>` : `9997`
+   - Receiving Indexer: `<splunk server ip>` : `9997`
 4. Place `inputs.conf` in:  
    `C:\Program Files\SplunkUniversalForwarder\etc\system\local\`
 5. Open **Services** (as Administrator) → Find **SplunkForwarder** → Log On tab → Set to **Local System Account** → Restart service.
@@ -192,7 +194,7 @@ Events should appear within a few minutes.
 **Install Docker & n8n via SSH:**
 
 ```bash
-ssh <username>@192.168.2.143
+ssh <username>@<n8n server ip>
 
 # Fix apt sources if needed
 sudo nano /etc/apt/sources.list.d/ubuntu.sources
@@ -221,7 +223,7 @@ services:
     ports:
       - "5678:5678"
     environment:
-      - N8N_HOST=192.168.2.143
+      - N8N_HOST=<n8n server ip>
       - N8N_PORT=5678
       - N8N_PROTOCOL=http
       - N8N_SECURE_COOKIE=false
@@ -243,7 +245,7 @@ sudo docker-compose down
 sudo docker-compose up -d
 ```
 
-Access n8n at: `http://192.168.2.143:5678`  
+Access n8n at: `http://<n8n server ip>:5678`  
 Register your account and proceed to the dashboard.
 
 ---
@@ -349,8 +351,6 @@ disabled = false
 index = <index name>
 disabled = false
 ```
-
-> ⚠️ **Important:** Replace every `index = project-101` with your actual Splunk index name.
 
 ---
 
